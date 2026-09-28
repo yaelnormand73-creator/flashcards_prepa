@@ -111,6 +111,7 @@ Terminé :
 - premier commit Git créé ;
 - React Router, TanStack Query et Zod installés ;
 - build de production vérifié ;
+- configuration PWA initiale réalisée avec `vite-plugin-pwa` ;
 - instructions permanentes ajoutées dans `AGENTS.md`.
 
 Non commencé :
@@ -118,10 +119,18 @@ Non commencé :
 - architecture des dossiers applicatifs ;
 - routeur de l’application ;
 - interface responsive ;
-- PWA ;
 - tests automatisés ;
 - Supabase ;
 - fonctionnalités métier.
+
+Configuration PWA initiale : le manifeste et le service worker sont générés
+pour la production, avec mise en cache des ressources statiques et repli SPA
+vers `/index.html`. La génération PWA reste désactivée en développement ;
+tester la version complète avec `npm run build`, puis `npm run preview`.
+L’installation complète reste à valider sur de vrais appareils Android et
+iPhone. Avant le déploiement final, créer les icônes PNG 192x192 et 512x512,
+ainsi qu’une icône Apple Touch PNG : la compatibilité iOS avec le SVG peut
+varier.
 
 ## 6. Variables d’environnement prévues
 
@@ -184,6 +193,9 @@ détecter les conflits.
 La résolution des conflits et la détection des doublons hors ligne
 augmenteraient fortement la complexité. La PWA pourra néanmoins fournir une
 interface hors ligne contrôlée et mettre en cache ses ressources statiques.
+La configuration initiale avec `vite-plugin-pwa` précache les ressources
+statiques de production et ne configure pas de cache pour les requêtes API ou
+Supabase.
 
 ## 9. Problèmes connus
 
@@ -194,9 +206,10 @@ Sous Windows, Git peut afficher des avertissements de conversion `LF` vers
 
 ## 10. Prochaine action
 
-- enregistrer `PROJECT_CONTEXT.md` dans Git ;
-- créer le script de vérification des instructions permanentes ;
-- commencer l’architecture applicative.
+- valider la PWA de production avec `npm run build`, puis `npm run preview` ;
+- vérifier l’installation sur de vrais appareils Android et iPhone ;
+- générer les icônes PNG 192x192, 512x512 et Apple Touch avant le déploiement ;
+- poursuivre l’architecture applicative.
 
 ## 11. Reprise dans une nouvelle conversation
 
