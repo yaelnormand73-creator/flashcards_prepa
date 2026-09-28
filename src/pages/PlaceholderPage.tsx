@@ -1,3 +1,5 @@
+import { NavLink } from 'react-router-dom'
+
 type PlaceholderPageProps = {
   title: string
   description: string
@@ -12,11 +14,14 @@ export function PlaceholderPage({
   description,
 }: PlaceholderPageProps) {
   return (
-    <main>
-      <section>
-        <p>Fonctionnalité à venir</p>
-        <h1>{title}</h1>
-        <p>{description}</p>
+    <main className="page-main simple-page">
+      <section className="simple-panel" aria-labelledby="placeholder-title">
+        <p className="eyebrow">Fonctionnalité à venir</p>
+        <h1 id="placeholder-title">{title}</h1>
+        <p className="simple-description">{description}</p>
+        <NavLink className="button button-secondary" to="/">
+          Revenir à l’accueil
+        </NavLink>
       </section>
     </main>
   )
