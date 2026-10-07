@@ -131,6 +131,12 @@ Terminé :
 - première exécution du workflow GitHub Actions réussie ;
 - projet Supabase `flashcards-prepa` créé sur l’offre Free, en région West EU
 	(Ireland) ;
+- CLI Supabase installée comme dépendance de développement (`supabase`) ; la
+	commande `supabase init` a créé la configuration locale `supabase/config.toml`.
+	Le répertoire `supabase/.temp` est ignoré par Git via `supabase/.gitignore` ;
+- Docker n’est pas installé ; la pile Supabase locale n’a pas été démarrée,
+	aucune migration n’a été lancée et le projet local n’a pas été lié au projet
+	distant ;
 - instructions permanentes ajoutées dans `AGENTS.md`.
 
 La CI exécute `npm ci`, `npm run test`, `npm run build`, `npm run lint` et
