@@ -100,8 +100,9 @@ affichés avec un rendu professionnel.
 
 Étape en cours :
 
-- Étape 1 — Initialisation du projet et interface de base.
-- Partie actuelle — Préparation de l’architecture et de la documentation.
+- Étape 1 — Initialisation, routage, interface responsive et PWA initiale.
+- Le projet React + TypeScript + Vite est initialisé.
+- React Router, TanStack Query et Zod sont installés.
 
 Terminé :
 
@@ -110,27 +111,27 @@ Terminé :
 - projet React, TypeScript et Vite créé ;
 - premier commit Git créé ;
 - React Router, TanStack Query et Zod installés ;
-- build de production vérifié ;
-- configuration PWA initiale réalisée avec `vite-plugin-pwa` ;
+- routage initial, interface responsive et PWA initiale réalisés ;
+- vérifications locales réussies : `npm run build`, `npm run lint` et
+	`npm run check:instructions` ;
+- navigation et page 404 vérifiées visuellement avec `npm run preview` ;
+- manifeste et service worker générés ; le service worker a été constaté actif
+	dans Opera lors du test local ;
 - instructions permanentes ajoutées dans `AGENTS.md`.
 
-Non commencé :
+À terminer avant la fin de l’étape 1 :
 
-- architecture des dossiers applicatifs ;
-- routeur de l’application ;
-- interface responsive ;
-- tests automatisés ;
-- Supabase ;
-- fonctionnalités métier.
+- compléter la qualité et les tests de base ;
+- compléter le README.
 
 Configuration PWA initiale : le manifeste et le service worker sont générés
 pour la production, avec mise en cache des ressources statiques et repli SPA
-vers `/index.html`. La génération PWA reste désactivée en développement ;
-tester la version complète avec `npm run build`, puis `npm run preview`.
-L’installation complète reste à valider sur de vrais appareils Android et
-iPhone. Avant le déploiement final, créer les icônes PNG 192x192 et 512x512,
-ainsi qu’une icône Apple Touch PNG : la compatibilité iOS avec le SVG peut
-varier.
+vers `/index.html`. La génération PWA reste désactivée en développement.
+Avant le déploiement final, produire et tester des icônes PNG 192x192 et
+512x512, ainsi qu’une icône Apple Touch PNG. Les icônes SVG actuelles ne sont
+pas suffisamment fiables pour l’installation sur tous les navigateurs et
+appareils. L’installation complète reste à valider sur de vrais appareils
+Android et iPhone.
 
 ## 6. Variables d’environnement prévues
 
@@ -197,6 +198,14 @@ La configuration initiale avec `vite-plugin-pwa` précache les ressources
 statiques de production et ne configure pas de cache pour les requêtes API ou
 Supabase.
 
+### Décision 005 — Conserver le CSS classique existant
+
+Pour l’instant, conserver le CSS classique déjà en place au lieu d’installer
+Tailwind ou shadcn/ui. L’interface actuelle est fonctionnelle, responsive et
+légère ; ne pas ajouter de dépendance ni migrer une interface fonctionnelle
+sans besoin concret. Cette décision pourra être réévaluée plus tard si un
+besoin réel apparaît.
+
 ## 9. Problèmes connus
 
 Aucun problème fonctionnel connu à ce stade.
@@ -206,10 +215,13 @@ Sous Windows, Git peut afficher des avertissements de conversion `LF` vers
 
 ## 10. Prochaine action
 
-- valider la PWA de production avec `npm run build`, puis `npm run preview` ;
-- vérifier l’installation sur de vrais appareils Android et iPhone ;
-- générer les icônes PNG 192x192, 512x512 et Apple Touch avant le déploiement ;
-- poursuivre l’architecture applicative.
+- terminer l’étape 1 en complétant la qualité et les tests de base, puis le
+	README ;
+- éventuellement mettre en place GitHub Actions et configurer le dépôt GitHub
+	distant ;
+- avant le déploiement final, produire et tester les icônes PNG 192x192,
+	512x512 et Apple Touch, puis valider l’installation sur de vrais appareils
+	Android et iPhone.
 
 ## 11. Reprise dans une nouvelle conversation
 
