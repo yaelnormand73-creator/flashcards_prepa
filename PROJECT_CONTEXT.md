@@ -134,14 +134,18 @@ Terminé :
 - CLI Supabase installée comme dépendance de développement (`supabase`) ; la
 	commande `supabase init` a créé la configuration locale `supabase/config.toml`.
 	Le répertoire `supabase/.temp` est ignoré par Git via `supabase/.gitignore` ;
+- brouillon de migration `supabase/migrations/20261007185724_initial_class_structure.sql`
+	préparé pour les profils, classes et appartenances ; il n’a pas été appliqué
+	ni validé sur une base ;
 - Docker n’est pas installé ; la pile Supabase locale n’a pas été démarrée,
 	aucune migration n’a été lancée et le projet local n’a pas été lié au projet
 	distant ;
 - instructions permanentes ajoutées dans `AGENTS.md`.
 
 La CI exécute `npm ci`, `npm run test`, `npm run build`, `npm run lint` et
-`npm run check:instructions` sur les push et pull requests. Aucune migration
-SQL ni configuration de l’application avec Supabase n’a encore été réalisée.
+`npm run check:instructions` sur les push et pull requests. La première migration
+SQL existe uniquement sous forme de brouillon non appliqué. Aucune configuration
+de l’application avec Supabase n’a encore été réalisée.
 Aucun déploiement, Cloudflare, SMTP ou service IA n’est encore configuré.
 
 À terminer avant la fin de l’étape 1 :
@@ -233,6 +237,27 @@ légère ; ne pas ajouter de dépendance ni migrer une interface fonctionnelle
 sans besoin concret. Cette décision pourra être réévaluée plus tard si un
 besoin réel apparaît.
 
+### Décision 006 — Profils, classes et appartenances
+
+La première partie du schéma utilise `profiles`, `classes` et `class_members`.
+Un profil est identifié par l’identifiant de `auth.users`, sans recopier son
+adresse e-mail, et prévoit un pseudonyme choisi par l’étudiant. Les appartenances
+sont plusieurs-à-plusieurs et uniques par couple classe-utilisateur, même si une
+seule classe est prévue au lancement. Le rôle est porté par l’appartenance et
+peut être étudiant, modérateur ou administrateur ; aucun administrateur n’est
+attribué automatiquement.
+
+### Décision 007 — Accès initial au schéma
+
+RLS est activé sur les trois tables et les privilèges clients par défaut sont
+révoqués. Cette migration ne crée pas encore de politique RLS, fonction
+privilégiée, trigger d’inscription, invitation, classe initiale ni compte
+administrateur. Le fichier de migration est un brouillon non appliqué.
+
+Avant son application, restent à concevoir le parcours d’adhésion, les politiques
+RLS, la création contrôlée du premier administrateur et les tests de base. Le SQL
+n’a pas été exécuté ni validé sur une base locale ou distante.
+
 ## 9. Problèmes connus
 
 Aucun problème fonctionnel connu à ce stade.
@@ -243,7 +268,8 @@ Sous Windows, Git peut afficher des avertissements de conversion `LF` vers
 ## 10. Prochaine action
 
 - préparer progressivement le schéma de données et les migrations SQL, puis
-	les revoir avant toute modification de la base Supabase ;
+	revoir le brouillon de la première migration, concevoir les accès et les tests,
+	puis faire valider l’ensemble avant toute modification de la base Supabase ;
 - tester l’installation PWA sur un vrai appareil Android et un vrai iPhone ;
 - poursuivre l’étape de fondations avant tout déploiement.
 
