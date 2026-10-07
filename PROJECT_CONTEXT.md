@@ -149,10 +149,14 @@ Terminé :
 	distant ;
 - instructions permanentes ajoutées dans `AGENTS.md`.
 
-La CI exécute `npm ci`, `npm run test`, `npm run build`, `npm run lint` et
-`npm run check:instructions` sur les push et pull requests. Elle ne démarre pas
-Supabase et ne valide ni les migrations SQL ni les tests pgTAP. Aucune
-configuration de l’application avec Supabase n’a encore été réalisée.
+La CI frontend exécute `npm ci`, `npm run test`, `npm run build`, `npm run lint`
+et `npm run check:instructions` sur les push et pull requests. Elle reste
+distincte du workflow de tests SQL préparé dans
+`.github/workflows/db-tests.yml`, qui démarrera une base temporaire sur le
+runner GitHub Actions pour tester les migrations et pgTAP. Ce workflow n’a pas
+encore été exécuté. Aucune migration n’a été appliquée au projet Supabase
+distant. Aucune configuration de l’application avec Supabase n’a encore été
+réalisée.
 Aucun déploiement, Cloudflare, SMTP ou service IA n’est encore configuré.
 
 À terminer avant la fin de l’étape 1 :
