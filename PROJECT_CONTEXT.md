@@ -141,15 +141,18 @@ Terminé :
 	préparé pour la lecture, la création et le changement du pseudonyme de son
 	propre profil par un utilisateur connecté ; il n’a pas été appliqué ni testé
 	sur une base ;
+- brouillon pgTAP `supabase/tests/profiles_self_access.test.sql` préparé pour
+	les droits de profil propre de deux utilisateurs et d’un visiteur ; il n’a
+	pas été exécuté ;
 - Docker n’est pas installé ; la pile Supabase locale n’a pas été démarrée,
 	aucune migration n’a été lancée et le projet local n’a pas été lié au projet
 	distant ;
 - instructions permanentes ajoutées dans `AGENTS.md`.
 
 La CI exécute `npm ci`, `npm run test`, `npm run build`, `npm run lint` et
-`npm run check:instructions` sur les push et pull requests. La première migration
-SQL existe uniquement sous forme de brouillon non appliqué. Aucune configuration
-de l’application avec Supabase n’a encore été réalisée.
+`npm run check:instructions` sur les push et pull requests. Elle ne démarre pas
+Supabase et ne valide ni les migrations SQL ni les tests pgTAP. Aucune
+configuration de l’application avec Supabase n’a encore été réalisée.
 Aucun déploiement, Cloudflare, SMTP ou service IA n’est encore configuré.
 
 À terminer avant la fin de l’étape 1 :
@@ -266,6 +269,13 @@ pseudonyme. Elle n’accorde aucun accès à `anon`, aucun `DELETE`, ni droit cl
 de mise à jour sur `id` ou `created_at`. Elle ne permet pas de lire les profils
 d’autres membres et ne définit aucun accès à `classes` ou `class_members`.
 Cette migration est également un brouillon non appliqué.
+
+Le brouillon `supabase/tests/profiles_self_access.test.sql` vérifie les droits
+SQL par colonne et les politiques RLS pour deux utilisateurs fictifs et `anon`.
+Il prévoit des assertions positives et négatives exécutées sous les rôles
+`authenticated` et `anon`, avec des données isolées dans une transaction annulée
+à la fin. Ce fichier n’a pas été exécuté ; la CI ne valide toujours pas le SQL
+ni les tests pgTAP.
 
 Avant son application, restent à concevoir le parcours d’adhésion, les politiques
 RLS pour les classes et appartenances et les tests de base. Le premier
