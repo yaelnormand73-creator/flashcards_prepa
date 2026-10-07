@@ -1,0 +1,37 @@
+name: Continuous integration
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Vérifications
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v7
+
+      - name: Configurer Node.js 24
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Installer les dépendances
+        run: npm ci
+
+      - name: Exécuter les tests
+        run: npm run test
+
+      - name: Construire le projet
+        run: npm run build
+
+      - name: Vérifier le lint
+        run: npm run lint
+
+      - name: Vérifier les instructions
+        run: npm run check:instructions

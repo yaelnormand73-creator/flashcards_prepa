@@ -119,14 +119,22 @@ Terminé :
 	dans Opera lors du test local ;
 - tests unitaires de base configurés avec Vitest et React Testing Library pour
 	les pages d’accueil et 404 ;
+- workflow GitHub Actions local préparé dans `.github/workflows/ci.yml` ;
 - instructions permanentes ajoutées dans `AGENTS.md`.
+
+Le workflow lancera les tests, le build, le lint et `check:instructions` lors
+des push et pull requests une fois le dépôt distant GitHub créé et connecté.
+Aucun dépôt GitHub distant, aucune exécution GitHub Actions et aucun
+déploiement ne sont encore configurés ou validés.
 
 À terminer avant la fin de l’étape 1 :
 
 - poursuivre l’amélioration de la qualité ;
 - développer progressivement des tests plus complets : la couverture actuelle
 	reste minimale ;
-- compléter le README.
+- compléter le README ;
+- créer et connecter le dépôt distant GitHub, puis valider l’exécution du
+	workflow GitHub Actions.
 
 Configuration PWA initiale : le manifeste et le service worker sont générés
 pour la production, avec mise en cache des ressources statiques et repli SPA
@@ -221,8 +229,8 @@ Sous Windows, Git peut afficher des avertissements de conversion `LF` vers
 
 - terminer l’étape 1 en complétant la qualité et les tests de base, puis le
 	README ;
-- éventuellement mettre en place GitHub Actions et configurer le dépôt GitHub
-	distant ;
+- créer et connecter le dépôt distant GitHub, puis vérifier les exécutions du
+	workflow GitHub Actions ;
 - avant le déploiement final, produire et tester les icônes PNG 192x192,
 	512x512 et Apple Touch, puis valider l’installation sur de vrais appareils
 	Android et iPhone.
