@@ -100,7 +100,8 @@ affichés avec un rendu professionnel.
 
 Étape en cours :
 
-- Étape 1 — Initialisation, routage, interface responsive et PWA initiale.
+- Étape 1 — Fondations presque terminées : initialisation, routage, interface
+	responsive et PWA initiale.
 - Le projet React + TypeScript + Vite est initialisé.
 - React Router, TanStack Query et Zod sont installés.
 
@@ -120,21 +121,25 @@ Terminé :
 - tests unitaires de base configurés avec Vitest et React Testing Library pour
 	les pages d’accueil et 404 ;
 - workflow GitHub Actions local préparé dans `.github/workflows/ci.yml` ;
+- dépôt GitHub privé distant configuré et relié au dépôt local via `origin`,
+	qui pointe vers le dépôt GitHub du projet ;
+- branche locale `main` configurée pour suivre `origin/main` ;
+- premier push effectué avec succès ;
+- première exécution du workflow GitHub Actions réussie ;
 - instructions permanentes ajoutées dans `AGENTS.md`.
 
-Le workflow lancera les tests, le build, le lint et `check:instructions` lors
-des push et pull requests une fois le dépôt distant GitHub créé et connecté.
-Aucun dépôt GitHub distant, aucune exécution GitHub Actions et aucun
-déploiement ne sont encore configurés ou validés.
+La CI exécute `npm ci`, `npm run test`, `npm run build`, `npm run lint` et
+`npm run check:instructions` sur les push et pull requests. Aucun déploiement,
+Supabase, Cloudflare, SMTP ou service IA n’est encore configuré.
 
 À terminer avant la fin de l’étape 1 :
 
 - poursuivre l’amélioration de la qualité ;
 - développer progressivement des tests plus complets : la couverture actuelle
 	reste minimale ;
-- compléter le README ;
-- créer et connecter le dépôt distant GitHub, puis valider l’exécution du
-	workflow GitHub Actions.
+- fiabiliser les icônes PWA PNG 192x192, 512x512 et Apple Touch ;
+- tester l’installation sur de vrais appareils Android et iPhone avant tout
+	déploiement.
 
 Configuration PWA initiale : le manifeste et le service worker sont générés
 pour la production, avec mise en cache des ressources statiques et repli SPA
@@ -227,13 +232,10 @@ Sous Windows, Git peut afficher des avertissements de conversion `LF` vers
 
 ## 10. Prochaine action
 
-- terminer l’étape 1 en complétant la qualité et les tests de base, puis le
-	README ;
-- créer et connecter le dépôt distant GitHub, puis vérifier les exécutions du
-	workflow GitHub Actions ;
-- avant le déploiement final, produire et tester les icônes PNG 192x192,
-	512x512 et Apple Touch, puis valider l’installation sur de vrais appareils
-	Android et iPhone.
+- terminer les fondations de l’étape 1 en fiabilisant les icônes PWA PNG
+	192x192, 512x512 et Apple Touch ;
+- tester l’installation PWA sur de vrais appareils Android et iPhone avant
+	tout déploiement.
 
 ## 11. Reprise dans une nouvelle conversation
 
