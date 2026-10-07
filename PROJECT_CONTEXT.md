@@ -129,11 +129,14 @@ Terminé :
 - branche locale `main` configurée pour suivre `origin/main` ;
 - premier push effectué avec succès ;
 - première exécution du workflow GitHub Actions réussie ;
+- projet Supabase `flashcards-prepa` créé sur l’offre Free, en région West EU
+	(Ireland) ;
 - instructions permanentes ajoutées dans `AGENTS.md`.
 
 La CI exécute `npm ci`, `npm run test`, `npm run build`, `npm run lint` et
-`npm run check:instructions` sur les push et pull requests. Aucun déploiement,
-Supabase, Cloudflare, SMTP ou service IA n’est encore configuré.
+`npm run check:instructions` sur les push et pull requests. Aucune migration
+SQL ni configuration de l’application avec Supabase n’a encore été réalisée.
+Aucun déploiement, Cloudflare, SMTP ou service IA n’est encore configuré.
 
 À terminer avant la fin de l’étape 1 :
 
@@ -233,6 +236,8 @@ Sous Windows, Git peut afficher des avertissements de conversion `LF` vers
 
 ## 10. Prochaine action
 
+- préparer progressivement le schéma de données et les migrations SQL, puis
+	les revoir avant toute modification de la base Supabase ;
 - tester l’installation PWA sur un vrai appareil Android et un vrai iPhone ;
 - poursuivre l’étape de fondations avant tout déploiement.
 
