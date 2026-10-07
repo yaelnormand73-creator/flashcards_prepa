@@ -117,11 +117,15 @@ Terminé :
 - navigation et page 404 vérifiées visuellement avec `npm run preview` ;
 - manifeste et service worker générés ; le service worker a été constaté actif
 	dans Opera lors du test local ;
+- tests unitaires de base configurés avec Vitest et React Testing Library pour
+	les pages d’accueil et 404 ;
 - instructions permanentes ajoutées dans `AGENTS.md`.
 
 À terminer avant la fin de l’étape 1 :
 
-- compléter la qualité et les tests de base ;
+- poursuivre l’amélioration de la qualité ;
+- développer progressivement des tests plus complets : la couverture actuelle
+	reste minimale ;
 - compléter le README.
 
 Configuration PWA initiale : le manifeste et le service worker sont générés

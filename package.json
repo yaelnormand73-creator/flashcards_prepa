@@ -8,7 +8,8 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "check:instructions": "node scripts/check-ai-instructions.mjs"
+    "check:instructions": "node scripts/check-ai-instructions.mjs",
+    "test": "vitest run"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.104.0",
