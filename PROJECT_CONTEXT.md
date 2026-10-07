@@ -137,6 +137,10 @@ Terminé :
 - brouillon de migration `supabase/migrations/20261007185724_initial_class_structure.sql`
 	préparé pour les profils, classes et appartenances ; il n’a pas été appliqué
 	ni validé sur une base ;
+- brouillon de migration `supabase/migrations/20261007192507_profile_self_access.sql`
+	préparé pour la lecture, la création et le changement du pseudonyme de son
+	propre profil par un utilisateur connecté ; il n’a pas été appliqué ni testé
+	sur une base ;
 - Docker n’est pas installé ; la pile Supabase locale n’a pas été démarrée,
 	aucune migration n’a été lancée et le projet local n’a pas été lié au projet
 	distant ;
@@ -251,15 +255,24 @@ administrateur n’est attribué automatiquement.
 ### Décision 007 — Accès initial au schéma
 
 RLS est activé sur les trois tables et les privilèges clients par défaut sont
-révoqués. Cette migration ne crée pas encore de politique RLS, fonction
-privilégiée, trigger d’inscription, invitation, classe initiale ni compte
-administrateur. Le fichier de migration est un brouillon non appliqué.
+révoqués. La migration initiale de structure ne crée pas de politique RLS,
+fonction privilégiée, trigger d’inscription, invitation, classe initiale ni
+compte administrateur. Elle reste un brouillon non appliqué.
+
+La seconde migration prépare uniquement les droits SQL et les politiques RLS
+permettant à `authenticated` de lire son propre profil, de le créer avec son
+propre identifiant `auth.users` et un pseudonyme, et de modifier uniquement ce
+pseudonyme. Elle n’accorde aucun accès à `anon`, aucun `DELETE`, ni droit client
+de mise à jour sur `id` ou `created_at`. Elle ne permet pas de lire les profils
+d’autres membres et ne définit aucun accès à `classes` ou `class_members`.
+Cette migration est également un brouillon non appliqué.
 
 Avant son application, restent à concevoir le parcours d’adhésion, les politiques
-RLS et les tests de base. Le premier administrateur sera désigné manuellement par
-une opération contrôlée côté serveur, jamais automatiquement ni depuis le
-navigateur. Les règles d’accès et leurs tests restent à écrire. La migration
-n’a pas été appliquée ni testée sur une base locale ou distante.
+RLS pour les classes et appartenances et les tests de base. Le premier
+administrateur sera désigné manuellement par une opération contrôlée côté
+serveur, jamais automatiquement ni depuis le navigateur. Les migrations n’ont
+pas été appliquées et aucun SQL n’a été exécuté ou testé sur une base locale ou
+distante.
 
 ### Décision 008 — Visibilité des classes et invitations
 
