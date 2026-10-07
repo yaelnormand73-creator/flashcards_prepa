@@ -241,11 +241,12 @@ besoin réel apparaît.
 
 La première partie du schéma utilise `profiles`, `classes` et `class_members`.
 Un profil est identifié par l’identifiant de `auth.users`, sans recopier son
-adresse e-mail, et prévoit un pseudonyme choisi par l’étudiant. Les appartenances
-sont plusieurs-à-plusieurs et uniques par couple classe-utilisateur, même si une
-seule classe est prévue au lancement. Le rôle est porté par l’appartenance et
-peut être étudiant, modérateur ou administrateur ; aucun administrateur n’est
-attribué automatiquement.
+adresse e-mail, et prévoit un pseudonyme choisi par l’étudiant. Après connexion,
+chaque étudiant crée son propre profil, sans trigger d’inscription. Les
+appartenances sont plusieurs-à-plusieurs et uniques par couple classe-utilisateur,
+même si une seule classe est prévue au lancement. Le rôle est porté par
+l’appartenance et peut être étudiant, modérateur ou administrateur ; aucun
+administrateur n’est attribué automatiquement.
 
 ### Décision 007 — Accès initial au schéma
 
@@ -255,8 +256,29 @@ privilégiée, trigger d’inscription, invitation, classe initiale ni compte
 administrateur. Le fichier de migration est un brouillon non appliqué.
 
 Avant son application, restent à concevoir le parcours d’adhésion, les politiques
-RLS, la création contrôlée du premier administrateur et les tests de base. Le SQL
-n’a pas été exécuté ni validé sur une base locale ou distante.
+RLS et les tests de base. Le premier administrateur sera désigné manuellement par
+une opération contrôlée côté serveur, jamais automatiquement ni depuis le
+navigateur. Les règles d’accès et leurs tests restent à écrire. La migration
+n’a pas été appliquée ni testée sur une base locale ou distante.
+
+### Décision 008 — Visibilité des classes et invitations
+
+Il n’y aura pas de catalogue public : une classe sera visible uniquement par ses
+membres. Le code d’invitation sera vérifié côté serveur. Ces décisions ne sont
+pas encore implémentées dans les politiques RLS ni dans un parcours d’invitation.
+
+### Décision 009 — Visibilité des membres
+
+Un membre pourra voir le pseudonyme et le rôle des autres membres de sa classe,
+sans voir leurs appartenances à d’autres classes. Cette visibilité reste à
+implémenter dans les règles d’accès.
+
+### Décision 010 — Pseudonymes et attribution
+
+Les pseudonymes en double sont autorisés et chaque utilisateur pourra changer le
+sien. L’identifiant du compte reste la référence fiable pour attribuer les
+cartes ; le pseudonyme n’est pas un identifiant d’auteur. Ces comportements
+restent à implémenter et à tester.
 
 ## 9. Problèmes connus
 
