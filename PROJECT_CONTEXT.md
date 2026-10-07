@@ -118,6 +118,9 @@ Terminé :
 - navigation et page 404 vérifiées visuellement avec `npm run preview` ;
 - manifeste et service worker générés ; le service worker a été constaté actif
 	dans Opera lors du test local ;
+- icônes PNG PWA générées depuis `public/pwa-icon.svg` et désormais déclarées
+	dans le manifeste ; le favicon ICO et l’icône Apple Touch PNG sont également
+	générés et référencés dans `index.html` ;
 - tests unitaires de base configurés avec Vitest et React Testing Library pour
 	les pages d’accueil et 404 ;
 - workflow GitHub Actions local préparé dans `.github/workflows/ci.yml` ;
@@ -137,18 +140,16 @@ Supabase, Cloudflare, SMTP ou service IA n’est encore configuré.
 - poursuivre l’amélioration de la qualité ;
 - développer progressivement des tests plus complets : la couverture actuelle
 	reste minimale ;
-- fiabiliser les icônes PWA PNG 192x192, 512x512 et Apple Touch ;
 - tester l’installation sur de vrais appareils Android et iPhone avant tout
 	déploiement.
 
 Configuration PWA initiale : le manifeste et le service worker sont générés
 pour la production, avec mise en cache des ressources statiques et repli SPA
 vers `/index.html`. La génération PWA reste désactivée en développement.
-Avant le déploiement final, produire et tester des icônes PNG 192x192 et
-512x512, ainsi qu’une icône Apple Touch PNG. Les icônes SVG actuelles ne sont
-pas suffisamment fiables pour l’installation sur tous les navigateurs et
-appareils. L’installation complète reste à valider sur de vrais appareils
-Android et iPhone.
+Les icônes PNG 192x192, 512x512 et maskable 512x512 sont déclarées dans le
+manifeste ; l’icône Apple Touch PNG 180x180 et le favicon ICO sont référencés
+dans `index.html`. Les SVG d’origine sont conservés. La validation finale de
+l’installation reste à faire sur un vrai appareil Android et un vrai iPhone.
 
 ## 6. Variables d’environnement prévues
 
@@ -232,10 +233,8 @@ Sous Windows, Git peut afficher des avertissements de conversion `LF` vers
 
 ## 10. Prochaine action
 
-- terminer les fondations de l’étape 1 en fiabilisant les icônes PWA PNG
-	192x192, 512x512 et Apple Touch ;
-- tester l’installation PWA sur de vrais appareils Android et iPhone avant
-	tout déploiement.
+- tester l’installation PWA sur un vrai appareil Android et un vrai iPhone ;
+- poursuivre l’étape de fondations avant tout déploiement.
 
 ## 11. Reprise dans une nouvelle conversation
 
